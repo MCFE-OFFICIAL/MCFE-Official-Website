@@ -1,0 +1,81 @@
+.footer {
+  background-color: var(--ungu);
+  color: var(--putih);
+  padding: 40px 20px 20px;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-left img {
+  max-width: 240px;
+  border-radius: 15px;
+
+}
+
+.social-icons {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.social-icons img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50px;
+  transition: transform 0.3s var(--ease);
+}
+
+.social-icons img:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.footer-right p {
+  line-height: 20pt;
+}
+
+.footer-right a {
+  line-height: 20pt;
+  color: var(--putih);
+  text-decoration: underline;
+  text-decoration-color: var(--oranye);
+  text-underline-offset: 3px;
+}
+
+
+
+
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid var(--putih);
+  padding-top: 15px;
+  font-size: var(--teks-kecil);
+  color: var(--putih);
+}
+
+.footer-right .footer-button {
+  margin: 10px 0;
+  color: var(--ungu);
+  text-decoration: none;
+}

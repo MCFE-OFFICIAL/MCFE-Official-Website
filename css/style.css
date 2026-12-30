@@ -1,0 +1,128 @@
+/* ABOUT */
+.about-short {
+  padding: 90px 20px 40px;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-content h2,
+.unit-section .section-title,
+.artists-text h2,
+.audition-invite-section .section-title {
+  font-size: var(--judul-bagian);
+  font-weight: 700;
+  color: var(--ungu);
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: var(--teks-besar);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.section-subtitle {
+  font-size: var(--teks-besar);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+
+/* UNIT */
+.unit-section {
+  padding: 50px 20px 100px;
+  text-align: center;
+}
+
+.unit-section .container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* .unit-grid dan .unit-card ada di component/css/section.css */
+
+/* ARTIST: section ungu, bagian dari porsi 30% */
+.artists-section {
+  background-color: var(--ungu);
+  color: var(--putih);
+  padding: 80px 20px;
+}
+
+.artists-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.artists-logos {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.artist-logo {
+  width: 180px;
+  min-width: 0;
+  height: auto;
+  border-radius: 50%;
+  transition: transform 0.4s var(--ease);
+}
+
+.artist-logo:hover {
+  transform: scale(1.05);
+}
+
+.artists-section .artists-text h2 {
+  color: var(--putih);
+}
+
+.artists-text p {
+  font-size: var(--teks-besar);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+/* AUDISI */
+.audition-invite-section {
+  padding: 90px 20px 100px;
+  text-align: center;
+}
+
+.audition-invite-section .container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.audition-text {
+  font-size: var(--teks-besar);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.audition-quote {
+  font-size: var(--teks-besar);
+  color: var(--ungu);
+}
+
+.audition-button {
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .artists-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    text-align: center;
+  }
+
+  .artist-logo {
+    width: min(180px, 40vw);
+  }
+}

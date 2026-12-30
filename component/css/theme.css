@@ -1,0 +1,178 @@
+/* =========================================================
+   TEMA MCFE - dimuat paling awal di semua halaman
+   60% putih  : latar halaman, kartu
+   30% ungu   : navbar, hero, section utama, footer, judul
+   10% oranye : tombol ajakan dan garis aksen
+   ========================================================= */
+:root {
+  --putih: #ffffff;
+  --ungu: #af00d3;
+  --oranye: #ffae39;
+  --teks: #555; /* netral untuk paragraf */
+
+  --bayangan: 0 6px 20px rgba(175, 0, 211, 0.12);
+  --bayangan-hover: 0 14px 30px rgba(175, 0, 211, 0.22);
+
+  --font-judul: 'Fredoka', sans-serif;
+  --font-isi: 'Cairo', sans-serif;
+
+  /* SKALA FONT: ubah ukuran di sini, semua halaman ikut berubah.
+     clamp(HP, menyesuaikan lebar layar, desktop) */
+  --teks-kecil: 0.875rem; /* 14px: tanggal, keterangan, hak cipta */
+  --teks-isi: 1rem; /* 16px: isi kartu, daftar */
+  --teks-besar: 1.125rem; /* 18px: paragraf utama */
+  --judul-kartu: 1.375rem; /* 22px */
+  --judul-panel: 1.625rem; /* 26px */
+  --judul-bagian: clamp(2rem, 6vw, 2.5rem); /* 32 - 40px */
+  --judul-halaman: clamp(2.25rem, 7vw, 3rem); /* 36 - 48px */
+  --judul-hero: clamp(2.25rem, 10.7vw, 3.5rem); /* 40 - 56px, 36px di HP terkecil */
+  --judul-hero-pendamping: clamp(1.5rem, 5vw, 2rem); /* 24 - 32px, di atas judul hero */
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  background-color: var(--putih);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  line-height: 1.6; /* jarak baris bawaan Cairo terlalu renggang */
+}
+
+/* Fredoka untuk judul, menu, dan tombol */
+h1,
+h2,
+h3,
+h4,
+.navbar-container,
+.btn-about,
+.artists-text a,
+.audition-button,
+.footer-button,
+.read-more,
+.back-link,
+.article-back {
+  font-family: var(--font-judul);
+  letter-spacing: 0.7pt;
+  line-height: 1.3;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+/* JUDUL HALAMAN (Artist, News, Gallery, Job) */
+h1.section-title {
+  font-size: var(--judul-halaman);
+  font-weight: 700;
+  text-align: center;
+  color: var(--ungu);
+  padding: 80px 20px 0;
+  margin-bottom: 48px;
+}
+
+h1.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: var(--oranye);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* TOMBOL AJAKAN
+   Ungu di atas oranye berkontras 3:1, jadi teksnya harus tebal dan
+   minimal 18.67px agar tetap memenuhi standar keterbacaan WCAG. */
+.btn-about,
+.artists-text a,
+.audition-button,
+.navbar-contact,
+.footer-button {
+  display: inline-block;
+  padding: 10px 28px;
+  background-color: var(--oranye);
+  color: var(--ungu);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, color 0.3s ease,
+    transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.btn-about:hover,
+.audition-button:hover {
+  background-color: var(--ungu);
+  color: var(--putih);
+  transform: translateY(-3px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.artists-text a:hover,
+.navbar-contact:hover,
+.footer-button:hover {
+  background-color: var(--putih);
+  color: var(--ungu);
+  transform: translateY(-3px);
+}
+
+.btn-about:active,
+.artists-text a:active,
+.audition-button:active,
+.navbar-contact:active,
+.footer-button:active {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 3px solid var(--oranye);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ANIMASI
+   Memakai properti `translate`, bukan `transform`, supaya tidak
+   bentrok dengan efek hover pada kartu dan tombol.
+   ========================================================= */
+@keyframes muncul {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Kelas ini dipasang oleh component/js/motion.js */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: muncul 0.7s var(--ease) var(--delay, 0ms) both;
+}
+
+/* Perpindahan antar halaman yang halus, navbar tetap diam */
+@view-transition {
+  navigation: auto;
+}
+
+.navbar-container {
+  view-transition-name: navbar;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

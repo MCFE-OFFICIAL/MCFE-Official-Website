@@ -1,0 +1,110 @@
+/* Khusus halaman News.
+   Jarak dan warna section ada di component/css/section.css */
+
+/* BERITA TERBARU: foto besar di kiri, teks di kanan */
+.news-featured {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.news-featured .news-image {
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+}
+
+.news-featured .news-title {
+  color: var(--putih);
+  font-size: clamp(var(--judul-panel), 3vw, 2rem);
+}
+
+.news-featured .news-summary {
+  font-size: var(--teks-besar);
+}
+
+/* BERITA LAINNYA */
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--putih);
+  border-radius: 20px;
+  box-shadow: var(--bayangan);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.news-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.news-card .news-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 30px 30px;
+}
+
+.news-card .news-title {
+  color: var(--ungu);
+  font-size: var(--judul-kartu);
+}
+
+/* DIPAKAI KEDUANYA */
+.news-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.news-title {
+  font-weight: 700;
+}
+
+.news-date {
+  margin: 8px 0 14px;
+  font-size: var(--teks-kecil);
+}
+
+.news-summary {
+  font-size: var(--teks-isi);
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 18px;
+  color: inherit;
+  font-weight: 700;
+}
+
+.news-card .read-more {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--ungu);
+}
+
+.read-more:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--oranye);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .news-featured {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .news-card .news-content {
+    padding: 22px 24px 24px;
+  }
+}

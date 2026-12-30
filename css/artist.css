@@ -1,0 +1,162 @@
+/* Dipakai oleh Artists.html (kartu unit) dan halaman unit (kartu member) */
+.generation {
+  padding: 4rem 20px 0;
+  text-align: center;
+}
+
+.generation:last-of-type {
+  padding-bottom: 5rem;
+}
+
+.generation-title {
+  font-size: var(--judul-bagian);
+  margin-bottom: 2rem;
+  color: var(--ungu);
+}
+
+.generation-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background-color: var(--oranye);
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+/* Semua kartu berukuran sama, apa pun jenis unitnya */
+.photocard {
+  position: relative;
+  display: block;
+  width: 300px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: var(--bayangan);
+  background-color: var(--putih);
+  color: var(--teks);
+  text-align: center;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.photocard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.photocard > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.photocard:hover > img {
+  transform: scale(1.04);
+}
+
+.info {
+  position: relative;
+  min-height: 92px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--putih);
+}
+
+.info h3 {
+  font-size: var(--judul-kartu);
+  color: var(--ungu);
+}
+
+/* Emblem pribadi, menempel di batas foto dan nama */
+.info .emblem {
+  position: absolute;
+  top: -34px;
+  right: 14px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--putih);
+  border-radius: 50%;
+}
+
+/* Biodata naik menutupi foto saat kartu dipilih */
+.biodata {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: rgba(255, 255, 255, 0.96);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.5s var(--ease), opacity 0.3s ease, visibility 0.5s;
+}
+
+.photocard.open .biodata {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.biodata p {
+  margin: 0.75rem 0;
+  font-size: var(--teks-isi);
+  line-height: 1.4;
+}
+
+.biodata strong {
+  color: var(--ungu);
+}
+
+@media (max-width: 680px) {
+  .card-container {
+    gap: 1rem;
+  }
+
+  .photocard {
+    width: calc(50% - 0.5rem);
+  }
+
+  .info {
+    min-height: 80px;
+    padding: 10px 6px;
+  }
+
+  .info h3 {
+    font-size: var(--teks-besar);
+  }
+
+  .info p {
+    font-size: var(--teks-isi);
+  }
+
+  .info .emblem {
+    top: -40px;
+    right: 8px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .biodata {
+    padding: 0.5rem;
+  }
+
+  .biodata p {
+    margin: 0.25rem 0;
+    font-size: var(--teks-isi);
+    line-height: 1.3;
+  }
+}

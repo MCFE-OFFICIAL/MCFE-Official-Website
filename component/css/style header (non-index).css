@@ -1,0 +1,6 @@
+/* Hero halaman selain Home lebih pendek.
+   Dimuat setelah "style header.css". */
+.hero {
+  height: 60vh;
+  min-height: 360px;
+}

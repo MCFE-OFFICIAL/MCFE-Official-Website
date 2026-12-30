@@ -1,0 +1,185 @@
+/* =========================================================
+   SECTION - susunan isi yang dipakai bersama
+   Dipakai: Home (kartu unit), About, Audition, News, Job, Gallery
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+.section {
+  padding: 80px 20px;
+  scroll-margin-top: 110px; /* tidak tertutup navbar saat tombol diklik */
+}
+
+/* Dua section putih berurutan: jaraknya tidak dobel */
+.section:not(.section-ungu) + .section:not(.section-ungu),
+h1.section-title + .section:not(.section-ungu) {
+  padding-top: 0;
+}
+
+/* Cukup satu per halaman, untuk bagian terpenting */
+.section-ungu {
+  background-color: var(--ungu);
+  color: var(--putih);
+}
+
+.section-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* JUDUL SECTION */
+.section-head {
+  max-width: 800px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-head:last-child {
+  margin-bottom: 0;
+}
+
+.section-head h2 {
+  font-size: var(--judul-bagian);
+  font-weight: 700;
+  color: var(--ungu);
+}
+
+.section-ungu .section-head h2 {
+  color: var(--putih);
+}
+
+.section-head p {
+  margin-top: 16px;
+  font-size: var(--teks-besar);
+  line-height: 1.7;
+}
+
+.section-head p:first-child {
+  margin-top: 0;
+}
+
+.section-head .audition-button {
+  margin-top: 28px;
+}
+
+/* KARTU UNIT */
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.unit-card {
+  background: var(--putih);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--bayangan);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.unit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.unit-card h3 {
+  font-size: var(--judul-kartu);
+  color: var(--ungu);
+  margin-bottom: 12px;
+}
+
+.unit-card p {
+  font-size: var(--teks-isi);
+  line-height: 1.55;
+}
+
+/* DUA PANEL BERSEBELAHAN */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.panel {
+  background: var(--putih);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--bayangan);
+}
+
+.panel h2 {
+  font-size: var(--judul-panel);
+  color: var(--ungu);
+  margin-bottom: 16px;
+}
+
+.panel ul {
+  padding-left: 1.2rem;
+  margin-left: 0.5rem;
+}
+
+.panel li {
+  font-size: var(--teks-isi);
+  margin-bottom: 10px;
+}
+
+.panel li::marker {
+  color: var(--oranye);
+}
+
+/* BINGKAI GOOGLE FORM */
+.form-frame {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--putih);
+  border-radius: 20px;
+  box-shadow: var(--bayangan);
+}
+
+.form-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .unit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .panels {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-frame {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .unit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .unit-card,
+  .panel {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

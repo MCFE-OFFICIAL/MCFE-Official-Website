@@ -1,0 +1,91 @@
+/* HALAMAN DETAIL BERITA */
+.hero .article-title {
+  font-size: var(--judul-bagian);
+  margin-bottom: 0;
+}
+
+.article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 20px 100px;
+}
+
+.article-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--ungu);
+  font-weight: 600;
+}
+
+.article-back:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--oranye);
+  text-underline-offset: 3px;
+}
+
+.article-meta {
+  margin-bottom: 20px;
+  font-size: var(--teks-kecil);
+}
+
+.article figure {
+  margin: 0 0 32px;
+}
+
+.article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.article figcaption {
+  margin-top: 10px;
+  font-size: var(--teks-kecil);
+  text-align: center;
+}
+
+.article-body p,
+.article-body li {
+  font-size: var(--teks-besar);
+  line-height: 1.8;
+}
+
+.article-body p {
+  margin-bottom: 20px;
+}
+
+.article-body .article-lead {
+  font-size: var(--judul-kartu);
+  line-height: 1.7;
+}
+
+.article-body h2 {
+  font-size: var(--judul-panel);
+  margin: 36px 0 12px;
+  color: var(--ungu);
+}
+
+.article-body ul {
+  margin: 0 0 20px;
+  padding-left: 1.4rem;
+}
+
+.article-body blockquote {
+  margin: 32px 0;
+  text-align: center;
+  color: var(--ungu);
+}
+
+.article-body blockquote p {
+  margin-bottom: 6px;
+  font-size: var(--judul-kartu);
+  font-weight: 500;
+}
+
+.article-body a {
+  color: var(--ungu);
+  text-decoration: underline;
+  text-decoration-color: var(--oranye);
+  text-underline-offset: 3px;
+}

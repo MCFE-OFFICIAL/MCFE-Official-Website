@@ -1,0 +1,186 @@
+/* HALAMAN PROFIL: solois dan unit
+   --warna adalah warna identitas artis atau unit. Isi lewat atribut style
+   di HTML, contoh: style="--warna: #012d78" */
+.profile-section {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--ungu);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--oranye);
+  text-underline-offset: 3px;
+}
+
+.profile {
+  --warna: var(--ungu);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border-bottom: 10px solid var(--warna);
+}
+
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.profile-name img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+.profile-name h2 {
+  font-size: var(--judul-halaman);
+  color: var(--ungu);
+}
+
+.profile-concept {
+  margin-bottom: 24px;
+  font-size: var(--teks-besar);
+}
+
+.profile-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+}
+
+.profile-data dt {
+  color: var(--ungu);
+  font-weight: 700;
+}
+
+.profile-data dd {
+  font-size: var(--teks-besar);
+}
+
+/* MEMBER
+   Bawaan      : Group dan Band, kartu 220px
+   .members-besar : Duo dan Trio, kartu 320px */
+.members-section,
+.works-section {
+  padding: 0 20px 90px;
+  text-align: center;
+}
+
+.section-heading {
+  font-size: var(--judul-bagian);
+  margin-bottom: 2rem;
+  color: var(--ungu);
+}
+
+.members-section .photocard {
+  --warna: var(--ungu);
+  width: 220px;
+}
+
+.members-section .photocard > img {
+  aspect-ratio: 4 / 5;
+}
+
+.members-section .members-besar .photocard {
+  width: 320px;
+}
+
+.members-section .info {
+  border-top: 6px solid var(--warna);
+}
+
+/* ORCHESTRA: daftar nama per seksi */
+.orchestra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 36px 28px;
+  max-width: 1040px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+.orchestra h3 {
+  font-size: var(--judul-kartu);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--oranye);
+  color: var(--ungu);
+}
+
+.orchestra ul {
+  list-style: none;
+}
+
+.orchestra li {
+  padding: 4px 0;
+}
+
+/* KARYA */
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 500px));
+  justify-content: center;
+  gap: 28px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.work-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--ungu);
+}
+
+.work h3 {
+  font-size: var(--judul-kartu);
+  margin-top: 14px;
+  color: var(--ungu);
+}
+
+@media (max-width: 760px) {
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .profile-photo {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .members-section .photocard {
+    width: calc(50% - 0.5rem);
+  }
+
+  .members-section .members-besar .photocard {
+    width: min(100%, 320px);
+  }
+
+  .profile-name img {
+    width: 76px;
+    height: 76px;
+  }
+}

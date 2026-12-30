@@ -1,0 +1,43 @@
+/* Khusus halaman Job.
+   Panel dan bingkai formulir ada di component/css/section.css */
+
+/* DEPARTEMEN */
+.departments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  list-style: none;
+}
+
+.departments li {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--putih);
+  color: var(--ungu);
+  font-family: var(--font-judul);
+  font-size: var(--teks-besar);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .departments {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .departments {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .departments li {
+    min-height: 0;
+    padding: 16px;
+  }
+}

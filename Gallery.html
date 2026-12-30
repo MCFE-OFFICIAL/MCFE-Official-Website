@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCFE Official Website</title>
+
+    <!-- Untuk .ico -->
+    <link rel="icon" type="image/x-icon" href="./asset/root/favicon.ico" />
+
+    <!-- Atau untuk .png -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="./asset/root/android-chrome-512x512.png"
+    />
+
+    <!-- Google Font: Fredoka (judul) dan Cairo (teks isi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Fredoka:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./component/css/theme.css" />
+    <link rel="stylesheet" href="./component/css/section.css" />
+    <link rel="stylesheet" href="./css/gallery.css" />
+    <link rel="stylesheet" href="./component/css/style navbar.css" />
+    <link rel="stylesheet" href="./component/css/style header.css" />
+    <link rel="stylesheet" href="./component/css/style header (non-index).css" />
+    <link rel="stylesheet" href="./component/css/style footer.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="header">
+      <div class="navbar-container">
+        <!-- Logo -->
+        <div class="navbar-logo">
+          <img src="./img/logo/MCFE Logo-02.png" alt="MCFE Logo" />
+        </div>
+
+        <!-- MENU -->
+        <nav class="navbar-menu">
+          <ul class="navbar-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./About.html">About</a></li>
+            <li><a href="./Artists.html">Artist</a></li>
+            <li><a href="./Audition.html">Audition</a></li>
+            <li><a href="./News.html">News</a></li>
+            <li><a href="./Recruitment.html">Job</a></li>
+            <li><a href="./Gallery.html">Gallery</a></li>
+            <li class="nav-membership"><a href="./Membership.html">Membership</a></li>
+          </ul>
+        </nav>
+
+        <a href="./Membership.html" class="navbar-contact"> Membership </a>
+
+        <!-- BURGER -->
+        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+          <svg viewBox="0 0 100 80" width="30" height="30" aria-hidden="true">
+            <rect class="line" width="100" height="10" rx="5"></rect>
+            <rect class="line" y="35" width="100" height="10" rx="5"></rect>
+            <rect class="line" y="70" width="100" height="10" rx="5"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="asset/videos/Background.webm" type="video/webm" />
+      </video>
+
+      <div class="hero-content">
+        <h2>See</h2>
+        <h1>Our Action</h1>
+      </div>
+    </section>
+
+    <h1 class="section-title">MCFE Gallery</h1>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <p>Dokumentasi momen spesial, kegiatan, dan perjalanan MCFE.</p>
+        </div>
+
+        <!-- Foto ke-1 dan ke-8 tampil besar, lalu polanya berulang tiap 12 foto -->
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/C0021 - frame at 0m5s.webp" alt="Galeri 1" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/C0055 - frame at 0m0s.webp" alt="Galeri 2" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/C0039 - frame at 0m4s.webp" alt="Galeri 3" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/00025 - frame at 0m4s.webp" alt="Galeri 4" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/Dec Klee Jadi 1 - frame at 1m9s.webp" alt="Galeri 5" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/IMG_20250605_150307.webp" alt="Galeri 6" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/MVI_3577 - frame at 0m14s.webp" alt="Galeri 7" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/MVI_9218 - frame at 0m42s.webp" alt="Galeri 8" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/vlcsnap-2024-12-02-21h59m31s965.webp" alt="Galeri 9" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/Capture[1].webp" alt="Galeri 10" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/New Setup-2 (convert.io).webp" alt="Galeri 11" />
+          </button>
+          <button type="button" class="gallery-item">
+            <img loading="lazy" src="./img/gallery/Project FLP_to Screen.webp" alt="Galeri 12" />
+          </button>
+          <!-- Tambahkan lebih banyak sesuai kebutuhan -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTO UKURAN PENUH, diisi oleh js/gallery.js -->
+    <dialog class="lightbox" id="lightbox" aria-label="Foto galeri">
+      <img class="lightbox-image" alt="" />
+      <button type="button" class="lightbox-prev" aria-label="Foto sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="lightbox-next" aria-label="Foto berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button type="button" class="lightbox-close" aria-label="Tutup foto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </dialog>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <!-- Kiri: Logo -->
+        <div class="footer-left">
+          <img src="./component/logo/MCFE Logo Footer-05.jpg" alt="MCFE Official" />
+        </div>
+
+        <!-- Tengah: Sosial Media -->
+        <div class="footer-center">
+          <p>Follow MCFE di media sosial:</p>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/mcfe_official" target="_blank">
+              <img src="./asset/icons/Instagram.jpg" alt="Instagram" />
+            </a>
+            <a href="https://www.threads.com/mcfe_official" target="_blank">
+              <img src="./asset/icons/Threads.jpg" alt="Threads" />
+            </a>
+            <a
+              href="https://www.youtube.com/@Modern_Cultural_Fusion"
+              target="_blank"
+            >
+              <img src="./asset/icons/Youtube.jpg" alt="YouTube" />
+            </a>
+            <a href="https://tiktok.com/@mcfe_official" target="_blank">
+              <img src="./asset/icons/Tiktok.jpg" alt="TikTok" />
+            </a>
+            <a href="https://tiktok.com/@mcfe_official" target="_blank">
+              <img src="./asset/icons/Twitter.jpg" alt="Twitter" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Kanan: Ajakan Audisi dan Kontak -->
+        <div class="footer-right">
+          <p>Ingin bergabung bersama kami?</p>
+          <a href="./Audition.html" class="footer-button"> Ikut Audisi </a>
+          <p>atau hubungi:</p>
+          <p>
+            Email:
+            <a href="mailto:audition@mcfe.id"> audition@mcfe.id </a>
+          </p>
+          <p>
+            WA:
+            <a href="https://wa.me/6281234567890">+62 812-3456-7890 </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 MCFE (Modern Cultural Fusion Entertainment). All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="./js/gallery.js"></script>
+    <script src="./component/js/navbar.js"></script>
+    <script src="./component/js/header.js"></script>
+    <script src="./component/js/motion.js"></script>
+  </body>
+</html>
